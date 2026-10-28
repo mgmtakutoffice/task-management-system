@@ -73,6 +73,8 @@
 
 {% if completed_editor_view %}
 <section class="panel">
+
+  {% if not request.args.get('assigned_to') %}
   <div class="panel-header">
     <div>
       <h2>{{ total_tasks }} {{ 'archived' if archive_view else 'completed' }} item{{ '' if total_tasks == 1 else 's' }}</h2>
@@ -85,6 +87,7 @@
       </p>
     </div>
   </div>
+  {% endif %}
 
   {% if advocates %}
   <div class="table-wrap advocate-table-wrap">
