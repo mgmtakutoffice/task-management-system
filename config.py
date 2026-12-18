@@ -198,6 +198,7 @@ class Config:
     ).strip()
     TASK_EDITOR_EMAILS = parse_email_list(os.getenv("TASK_EDITOR_EMAILS", ""))
     # Exactly one login may close a Pending for Billing flag after invoicing.
+    DUE_DATE_EDITOR_EMAILS = parse_email_list(os.getenv("DUE_DATE_EDITOR_EMAILS", ""))
     BILLING_ADMIN_EMAIL = os.getenv("BILLING_ADMIN_EMAIL", "").strip().lower()
 
     # Browser Web Push (VAPID). The public key is safe to expose to browsers;
