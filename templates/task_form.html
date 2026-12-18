@@ -137,7 +137,7 @@
       {% if not task %}
       <input type="date" name="due_date" value="{{ request.form.get('due_date', '') }}">
       <small>Any user may set the due date while creating a task.</small>
-      {% elif is_task_editor %  or can_edit_due_date %}
+      {% elif is_task_editor or can_edit_due_date %}
       <input type="date" name="due_date" value="{{ request.form.get('due_date', task.get('Due Date', '')) }}">
       <small>You are authorised to change the due date after task creation.</small>
       {% else %}
