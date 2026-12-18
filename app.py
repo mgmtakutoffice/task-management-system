@@ -1015,6 +1015,20 @@ def create_app(config_override: dict[str, Any] | None = None) -> Flask:
         }
         return bool(current_user_email() and current_user_email() in editor_emails)
 
+    def can_edit_due_date() -> bool:
+        email = current_user_email()
+        allowed_emails = set(
+            app.config.get("DUE_DATE_EDITOR_EMAILS", ())
+        )
+
+        return bool(
+            email
+            and (
+                is_task_editor()
+                or email in allowed_emails
+            )
+        )
+    
     def is_billing_admin() -> bool:
         billing_admin_email = str(
             app.config.get("BILLING_ADMIN_EMAIL", "")
@@ -1756,6 +1770,10 @@ def create_app(config_override: dict[str, Any] | None = None) -> Flask:
         user = current_user()
         now = datetime.now().strftime(DATETIME_FORMAT)
         updated = {header: existing.get(header, "") for header in TASK_HEADERS}
+        if can_edit_due_date():
+            submitted_due_date = request.form.get("due_date")
+            if submitted_due_date is not None:
+                updated["Due Date"] = submitted_due_date.strip()
         requested_status = request.form.get(
             "status", existing.get("Status", "Yet to Start")
         ).strip()
@@ -1820,6 +1838,7 @@ def create_app(config_override: dict[str, Any] | None = None) -> Flask:
         return {
             "current_user": current_user(),
             "is_task_editor": is_task_editor(),
+            "can_edit_due_date": can_edit_due_date(),
             "can_update_task": can_update_task,
             "can_review_checking": can_review_checking,
             "pending_approval_count": approval_count,
